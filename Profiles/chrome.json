@@ -1,0 +1,304 @@
+{
+  "name": "Google Chrome",
+  "executables": ["chrome.exe"],
+  "popular": [
+    "Вкладки и окна/Вернуть закрытую вкладку",
+    "Вкладки и окна/Открыть новую вкладку",
+    "Вкладки и окна/Закрыть текущую вкладку",
+    "Адресная строка и поиск/Перейти в адресную строку",
+    "Вкладки и окна/Перейти к следующей вкладке",
+    "Инструменты Chrome/Найти на странице",
+    "Вкладки и окна/Открыть окно инкогнито",
+    "Страница/Перезагрузить страницу",
+    "Страница/Добавить текущую страницу в закладки",
+    "Адресная строка и поиск/Начать поиск с любой части страницы",
+    "Инструменты Chrome/Открыть загрузки",
+    "Инструменты Chrome/Открыть историю"
+  ],
+  "groups": [
+    {
+      "name": "Вкладки и окна",
+      "shortcuts": [
+        {"action": "Открыть новое окно", "keys": ["Ctrl", "N"]},
+        {"action": "Открыть окно инкогнито", "keys": ["Ctrl", "Shift", "N"]},
+        {"action": "Открыть новую вкладку", "keys": ["Ctrl", "T"]},
+        {"action": "Вернуть закрытую вкладку", "keys": ["Ctrl", "Shift", "T"]},
+        {"action": "Перейти к следующей вкладке", "keys": ["Ctrl", "Tab", "или", "Ctrl", "Page Down"]},
+        {"action": "Перейти к предыдущей вкладке", "keys": ["Ctrl", "Shift", "Tab", "или", "Ctrl", "Page Up"]},
+        {"action": "Перейти к вкладке 1", "keys": ["Ctrl", "1"]},
+        {"action": "Перейти к вкладке 2", "keys": ["Ctrl", "2"]},
+        {"action": "Перейти к вкладке 3", "keys": ["Ctrl", "3"]},
+        {"action": "Перейти к вкладке 4", "keys": ["Ctrl", "4"]},
+        {"action": "Перейти к вкладке 5", "keys": ["Ctrl", "5"]},
+        {"action": "Перейти к вкладке 6", "keys": ["Ctrl", "6"]},
+        {"action": "Перейти к вкладке 7", "keys": ["Ctrl", "7"]},
+        {"action": "Перейти к вкладке 8", "keys": ["Ctrl", "8"]},
+        {"action": "Перейти к последней вкладке", "keys": ["Ctrl", "9"]},
+        {"action": "Открыть главную страницу в текущей вкладке", "keys": ["Alt", "Home"]},
+        {"action": "Назад по истории текущей вкладки", "keys": ["Alt", "←"]},
+        {"action": "Вперёд по истории текущей вкладки", "keys": ["Alt", "→"]},
+        {"action": "Закрыть текущую вкладку", "keys": ["Ctrl", "W", "или", "Ctrl", "F4"]},
+        {"action": "Закрыть текущее окно", "keys": ["Ctrl", "Shift", "W", "или", "Alt", "F4"]},
+        {"action": "Свернуть текущее окно", "keys": ["Alt", "Space", "затем", "N"], "context": "N — клавиша меню окна в английской версии Windows."},
+        {"action": "Развернуть текущее окно", "keys": ["Alt", "Space", "затем", "X"], "context": "X — клавиша меню окна в английской версии Windows."},
+        {"action": "Закрыть Chrome", "keys": ["Alt", "F", "затем", "X"]},
+        {"action": "Переместить вкладку влево", "keys": ["Ctrl", "Shift", "Page Up"]},
+        {"action": "Переместить вкладку вправо", "keys": ["Ctrl", "Shift", "Page Down"]},
+        {"action": "Переключить полноэкранный режим", "keys": ["F11"]},
+        {"action": "Выйти из полноэкранного режима", "keys": ["Esc"], "context": "Удерживайте Esc."},
+        {"action": "Выбрать несколько вкладок", "keys": ["F6", "затем", "F6", "затем", "Ctrl", "Shift", "H"]},
+        {"action": "Перевести фокус на вкладки", "keys": ["F6"], "context": "Нажимайте F6, пока фокус не перейдёт на вкладки."},
+        {"action": "Перейти к соседней вкладке или заголовку группы", "keys": ["Tab", "или", "Shift", "Tab"], "context": "Когда фокус уже на вкладках."},
+        {"action": "Открыть меню группы вкладок", "keys": ["Menu"], "context": "Когда фокус на заголовке группы."},
+        {"action": "Выбрать пункт меню группы вкладок", "keys": ["Стрелки", "затем", "Enter"], "context": "Когда меню группы открыто."},
+        {"action": "Свернуть или развернуть группу вкладок", "keys": ["Space", "или", "Enter"], "context": "Когда фокус на заголовке группы."},
+        {"action": "Сдвинуть вкладку или группу", "keys": ["Ctrl", "←", "или", "Ctrl", "→"], "context": "Когда фокус на перемещаемом элементе."}
+      ]
+    },
+    {
+      "name": "Инструменты Chrome",
+      "shortcuts": [
+        {"action": "Открыть меню Chrome", "keys": ["Alt", "F", "или", "Alt", "E"]},
+        {"action": "Показать или скрыть панель закладок", "keys": ["Ctrl", "Shift", "B"]},
+        {"action": "Открыть диспетчер закладок", "keys": ["Ctrl", "Shift", "O"]},
+        {"action": "Открыть историю", "keys": ["Ctrl", "H"]},
+        {"action": "Открыть загрузки", "keys": ["Ctrl", "J"]},
+        {"action": "Открыть диспетчер задач Chrome", "keys": ["Shift", "Esc"]},
+        {"action": "Перейти к первому элементу панели инструментов", "keys": ["Shift", "Alt", "T"]},
+        {"action": "Перейти к последнему элементу панели инструментов", "keys": ["F10"]},
+        {"action": "Переключать фокус между панелями и диалогом", "keys": ["F6"]},
+        {"action": "Найти на странице", "keys": ["Ctrl", "F", "или", "F3"]},
+        {"action": "Следующее совпадение поиска", "keys": ["Ctrl", "G"]},
+        {"action": "Предыдущее совпадение поиска", "keys": ["Ctrl", "Shift", "G"]},
+        {"action": "Открыть инструменты разработчика", "keys": ["F12", "или", "Ctrl", "Shift", "I"]},
+        {"action": "Открыть консоль разработчика", "keys": ["Ctrl", "Shift", "J"]},
+        {"action": "Открыть инспектор элементов", "keys": ["Ctrl", "Shift", "C"]},
+        {"action": "Открыть окно удаления данных браузера", "keys": ["Ctrl", "Shift", "Delete"]},
+        {"action": "Открыть справку Chrome", "keys": ["F1"]},
+        {"action": "Сменить профиль или перейти в гостевой режим", "keys": ["Ctrl", "Shift", "M"]},
+        {"action": "Открыть форму обратной связи", "keys": ["Alt", "Shift", "I"]},
+        {"action": "Включить навигацию текстовым курсором", "keys": ["F7"]},
+        {"action": "Перейти к содержимому страницы", "keys": ["Ctrl", "F6"]},
+        {"action": "Перевести фокус на неактивный диалог", "keys": ["Alt", "Shift", "A"]},
+        {"action": "Открыть разделённый вид текущей вкладки", "keys": ["Shift", "Alt", "N"]}
+      ]
+    },
+    {
+      "name": "Адресная строка и поиск",
+      "shortcuts": [
+        {"action": "Искать через основную поисковую систему", "keys": ["Enter"], "context": "Введите запрос в адресную строку."},
+        {"action": "Выбрать другую поисковую систему", "keys": ["Tab"], "context": "Введите ключевое слово поисковой системы."},
+        {"action": "Добавить www и .com и открыть адрес в текущей вкладке", "keys": ["Ctrl", "Enter"], "context": "Сначала введите имя сайта."},
+        {"action": "Добавить www и .com и открыть адрес в новом окне", "keys": ["Ctrl", "Shift", "Enter"], "context": "Сначала введите имя сайта."},
+        {"action": "Выполнить поиск в новой вкладке", "keys": ["Alt", "Enter"], "context": "Сначала введите запрос."},
+        {"action": "Перейти в адресную строку", "keys": ["Ctrl", "L", "или", "Alt", "D", "или", "F6"]},
+        {"action": "Начать поиск с любой части страницы", "keys": ["Ctrl", "K", "или", "Ctrl", "E"]},
+        {"action": "Перемещаться по строкам подсказок", "keys": ["↑", "или", "↓"]},
+        {"action": "Перемещаться по элементам подсказок", "keys": ["Tab", "или", "Shift", "Tab"]},
+        {"action": "Открыть выбранную подсказку", "keys": ["Enter"]},
+        {"action": "Закрыть подсказки и вернуть исходный текст", "keys": ["Esc"]},
+        {"action": "Удалить выбранную подсказку адресной строки", "keys": ["↓", "затем", "Shift", "Delete"]},
+        {"action": "Перевести курсор в адресную строку", "keys": ["Ctrl", "F5"]}
+      ]
+    },
+    {
+      "name": "Страница",
+      "shortcuts": [
+        {"action": "Печать текущей страницы", "keys": ["Ctrl", "P"]},
+        {"action": "Сохранить текущую страницу", "keys": ["Ctrl", "S"]},
+        {"action": "Перезагрузить страницу", "keys": ["F5", "или", "Ctrl", "R"]},
+        {"action": "Перезагрузить страницу без кэша", "keys": ["Shift", "F5", "или", "Ctrl", "Shift", "R"]},
+        {"action": "Остановить загрузку", "keys": ["Esc"]},
+        {"action": "Перейти к следующему интерактивному элементу", "keys": ["Tab"]},
+        {"action": "Перейти к предыдущему интерактивному элементу", "keys": ["Shift", "Tab"]},
+        {"action": "Открыть локальный файл в Chrome", "keys": ["Ctrl", "O"]},
+        {"action": "Показать исходный HTML текущей страницы", "keys": ["Ctrl", "U"]},
+        {"action": "Добавить текущую страницу в закладки", "keys": ["Ctrl", "D"]},
+        {"action": "Добавить все вкладки в папку закладок", "keys": ["Ctrl", "Shift", "D"]},
+        {"action": "Увеличить масштаб страницы", "keys": ["Ctrl", "+"]},
+        {"action": "Уменьшить масштаб страницы", "keys": ["Ctrl", "-"]},
+        {"action": "Сбросить масштаб страницы", "keys": ["Ctrl", "0"]},
+        {"action": "Прокрутить страницу на экран вниз", "keys": ["Space", "или", "Page Down"]},
+        {"action": "Прокрутить страницу на экран вверх", "keys": ["Shift", "Space", "или", "Page Up"]},
+        {"action": "Перейти в начало страницы", "keys": ["Home"]},
+        {"action": "Перейти в конец страницы", "keys": ["End"]},
+        {"action": "Прокрутить страницу по горизонтали", "keys": ["Shift", "Колесо"]},
+        {"action": "Перейти к предыдущему слову в поле", "keys": ["Ctrl", "←"]},
+        {"action": "Перейти к следующему слову в поле", "keys": ["Ctrl", "→"]},
+        {"action": "Удалить предыдущее слово в поле", "keys": ["Ctrl", "Backspace"]}
+      ]
+    },
+    {
+      "name": "Мышь",
+      "shortcuts": [
+        {"action": "Открыть ссылку в конкретной вкладке", "keys": ["Перетащить на вкладку"]},
+        {"action": "Открыть ссылку в фоновой вкладке", "keys": ["Ctrl", "Щелчок"]},
+        {"action": "Открыть ссылку в новой вкладке и перейти к ней", "keys": ["Ctrl", "Shift", "Щелчок"]},
+        {"action": "Открыть ссылку рядом с другими вкладками", "keys": ["Перетащить на пустое место"]},
+        {"action": "Открыть ссылку в новом окне", "keys": ["Shift", "Щелчок"]},
+        {"action": "Вынести вкладку в отдельное окно", "keys": ["Перетащить за границу полосы"]},
+        {"action": "Перенести вкладку в другое окно", "keys": ["Перетащить на другое окно"]},
+        {"action": "Вернуть перетаскиваемую вкладку на место", "keys": ["Esc"], "context": "При перетаскивании вкладки."},
+        {"action": "Сохранить страницу в закладки", "keys": ["Перетащить адрес на закладки"]},
+        {"action": "Скачать файл по ссылке", "keys": ["Alt", "Щелчок"]},
+        {"action": "Открыть список посещённых страниц этой вкладки", "keys": ["Правый щелчок", "или", "Удержание кнопки"], "context": "Используйте кнопку «Назад» или «Вперёд»."},
+        {"action": "Развернуть или восстановить окно", "keys": ["Двойной щелчок"], "context": "По пустому месту на полосе вкладок."},
+        {"action": "Увеличить масштаб страницы колесом мыши", "keys": ["Ctrl", "Колесо вверх"]},
+        {"action": "Уменьшить масштаб страницы колесом мыши", "keys": ["Ctrl", "Колесо вниз"]}
+      ]
+    },
+    {
+      "name": "DevTools · Общие",
+      "shortcuts": [
+        {"action": "Открыть настройки", "keys": ["?", "или", "F1"], "context": "DevTools · Общие"},
+        {"action": "Перейти к следующей панели", "keys": ["Ctrl", "]"], "context": "DevTools · Общие"},
+        {"action": "Перейти к предыдущей панели", "keys": ["Ctrl", "["], "context": "DevTools · Общие"},
+        {"action": "Вернуться к предыдущему положению панели инструментов", "keys": ["Ctrl", "Shift", "D"], "context": "DevTools · Общие"},
+        {"action": "Переключить эмуляцию устройства", "keys": ["Ctrl", "Shift", "M"], "context": "DevTools · Общие"},
+        {"action": "Переключить выбор элемента страницы", "keys": ["Ctrl", "Shift", "C"], "context": "DevTools · Общие"},
+        {"action": "Открыть меню команд", "keys": ["Ctrl", "Shift", "P"], "context": "DevTools · Общие"},
+        {"action": "Развернуть или свернуть нижнюю панель", "keys": ["Esc"], "context": "DevTools · Общие"},
+        {"action": "Обновить страницу", "keys": ["F5", "или", "Ctrl", "R"], "context": "DevTools · Общие"},
+        {"action": "Обновить страницу без кэша", "keys": ["Ctrl", "F5", "или", "Ctrl", "Shift", "R"], "context": "DevTools · Общие"},
+        {"action": "Найти текст на текущей панели", "keys": ["Ctrl", "F"], "context": "DevTools · Общие"},
+        {"action": "Найти текст во всех загруженных ресурсах", "keys": ["Ctrl", "Shift", "F"], "context": "DevTools · Общие"},
+        {"action": "Открыть файл в Sources", "keys": ["Ctrl", "O", "или", "Ctrl", "P"], "context": "DevTools · Общие"},
+        {"action": "Увеличить масштаб DevTools", "keys": ["Ctrl", "Shift", "+"], "context": "DevTools · Общие"},
+        {"action": "Уменьшить масштаб DevTools", "keys": ["Ctrl", "-"], "context": "DevTools · Общие"},
+        {"action": "Сбросить масштаб DevTools", "keys": ["Ctrl", "0"], "context": "DevTools · Общие"},
+        {"action": "Выполнить сохранённый фрагмент кода", "keys": ["Ctrl", "O", "затем", "!", "затем", "Enter"], "context": "DevTools · Общие. После «!» введите имя фрагмента."}
+      ]
+    },
+    {
+      "name": "DevTools · Elements",
+      "shortcuts": [
+        {"action": "Отменить изменение", "keys": ["Ctrl", "Z"], "context": "DevTools · Elements"},
+        {"action": "Повторить изменение", "keys": ["Ctrl", "Y"], "context": "DevTools · Elements"},
+        {"action": "Выбрать соседний узел HTML", "keys": ["↑", "или", "↓"], "context": "DevTools · Elements"},
+        {"action": "Развернуть узел или выбрать его первый дочерний узел", "keys": ["→"], "context": "DevTools · Elements"},
+        {"action": "Свернуть узел или перейти к родительскому", "keys": ["←"], "context": "DevTools · Elements"},
+        {"action": "Развернуть или свернуть всё поддерево", "keys": ["Ctrl", "Alt", "Щелчок"], "context": "DevTools · Elements. Щёлкните по стрелке рядом с узлом."},
+        {"action": "Переключить режим редактирования атрибутов", "keys": ["Enter"], "context": "DevTools · Elements"},
+        {"action": "Перейти к соседнему атрибуту", "keys": ["Tab", "или", "Shift", "Tab"], "context": "DevTools · Elements"},
+        {"action": "Скрыть выбранный элемент страницы", "keys": ["H"], "context": "DevTools · Elements"},
+        {"action": "Переключить редактирование HTML", "keys": ["F2"], "context": "DevTools · Elements"}
+      ]
+    },
+    {
+      "name": "DevTools · Styles",
+      "shortcuts": [
+        {"action": "Перейти к объявлению значения CSS", "keys": ["Ctrl", "Щелчок"], "context": "DevTools · Styles. Щёлкните по значению свойства."},
+        {"action": "Перейти к соседнему правилу CSS", "keys": ["↑", "или", "↓"], "context": "DevTools · Styles"},
+        {"action": "Перейти к соседнему свойству или контролу", "keys": ["←", "или", "→"], "context": "DevTools · Styles"},
+        {"action": "Показать подсказку для CSS-функции", "keys": ["Alt", "↓"], "context": "DevTools · Styles"},
+        {"action": "Изменить формат записи цвета", "keys": ["Shift", "Щелчок"], "context": "DevTools · Styles. Щёлкните по образцу цвета."},
+        {"action": "Перейти к редактированию соседнего свойства", "keys": ["Tab", "или", "Shift", "Tab"], "context": "DevTools · Styles"},
+        {"action": "Изменить числовое значение CSS на 0,1", "keys": ["Alt", "↑", "или", "Alt", "↓"], "context": "DevTools · Styles"},
+        {"action": "Изменить числовое значение CSS на 1", "keys": ["↑", "или", "↓"], "context": "DevTools · Styles"},
+        {"action": "Изменить числовое значение CSS на 10", "keys": ["Shift", "↑", "или", "Shift", "↓"], "context": "DevTools · Styles"},
+        {"action": "Изменить числовое значение CSS на 100", "keys": ["Ctrl", "↑", "или", "Ctrl", "↓"], "context": "DevTools · Styles"},
+        {"action": "Сменить единицу измерения угла CSS", "keys": ["Shift", "Щелчок"], "context": "DevTools · Styles. Щёлкните по образцу угла."},
+        {"action": "Изменить угол CSS на 1", "keys": ["↑", "или", "↓"], "context": "DevTools · Styles"},
+        {"action": "Изменить угол CSS на 10", "keys": ["Shift", "↑", "или", "Shift", "↓"], "context": "DevTools · Styles"},
+        {"action": "Изменить угол CSS на 15", "keys": ["Shift", "Перетаскивание"], "context": "DevTools · Styles. Перетащите указатель в редакторе угла."}
+      ]
+    },
+    {
+      "name": "DevTools · Sources",
+      "shortcuts": [
+        {"action": "Приостановить или продолжить выполнение скрипта", "keys": ["F8", "или", "Ctrl", "\\"], "context": "DevTools · Sources"},
+        {"action": "Выполнить следующий вызов без входа в функцию", "keys": ["F10", "или", "Ctrl", "'"], "context": "DevTools · Sources"},
+        {"action": "Войти в вызываемую функцию", "keys": ["F11", "или", "Ctrl", ";"], "context": "DevTools · Sources"},
+        {"action": "Выйти из текущей функции", "keys": ["Shift", "F11", "или", "Ctrl", "Shift", ";"], "context": "DevTools · Sources"},
+        {"action": "Продолжить выполнение до выбранной строки", "keys": ["Ctrl", "Щелчок"], "context": "DevTools · Sources. Щёлкните по нужной строке во время паузы."},
+        {"action": "Выбрать соседний кадр стека вызовов", "keys": ["Ctrl", ".", "или", "Ctrl", ","], "context": "DevTools · Sources"},
+        {"action": "Сохранить локальные изменения", "keys": ["Ctrl", "S"], "context": "DevTools · Sources"},
+        {"action": "Сохранить все изменения", "keys": ["Ctrl", "Alt", "S"], "context": "DevTools · Sources"},
+        {"action": "Перейти к строке", "keys": ["Ctrl", "G"], "context": "DevTools · Sources"},
+        {"action": "Перейти к строке через меню команд", "keys": ["Ctrl", "O", "затем", ":", "затем", "Enter"], "context": "DevTools · Sources. Введите номер строки после двоеточия."},
+        {"action": "Перейти к столбцу через меню команд", "keys": ["Ctrl", "O", "затем", ":", "затем", "Enter"], "context": "DevTools · Sources. Используйте формат :строка:столбец."},
+        {"action": "Найти объявление функции или правило CSS", "keys": ["Ctrl", "Shift", "O"], "context": "DevTools · Sources"},
+        {"action": "Закрыть текущую вкладку редактора", "keys": ["Alt", "W"], "context": "DevTools · Sources"},
+        {"action": "Перейти к соседней вкладке редактора", "keys": ["Ctrl", "Page Up", "или", "Ctrl", "Page Down"], "context": "DevTools · Sources"},
+        {"action": "Показать или скрыть панель навигации", "keys": ["Ctrl", "Shift", "Y"], "context": "DevTools · Sources"},
+        {"action": "Показать или скрыть панель отладчика", "keys": ["Ctrl", "Shift", "H"], "context": "DevTools · Sources"},
+        {"action": "Удалить часть слова перед курсором", "keys": ["Ctrl", "Delete"], "context": "DevTools · Sources"},
+        {"action": "Переключить точку останова на строке", "keys": ["Ctrl", "B"], "context": "DevTools · Sources"},
+        {"action": "Открыть редактор условной точки останова или logpoint", "keys": ["Ctrl", "Alt", "B"], "context": "DevTools · Sources"},
+        {"action": "Добавить условную точку останова через номер строки", "keys": ["Ctrl", "Щелчок"], "context": "DevTools · Sources"},
+        {"action": "Добавить logpoint через номер строки", "keys": ["Ctrl", "Shift", "Щелчок"], "context": "DevTools · Sources"},
+        {"action": "Перейти к парной скобке", "keys": ["Ctrl", "M"], "context": "DevTools · Sources"},
+        {"action": "Переключить комментарий строки", "keys": ["Ctrl", "/"], "context": "DevTools · Sources"},
+        {"action": "Добавить к выделению следующее вхождение слова", "keys": ["Ctrl", "D"], "context": "DevTools · Sources"},
+        {"action": "Снять выделение с последнего вхождения", "keys": ["Ctrl", "U"], "context": "DevTools · Sources"}
+      ]
+    },
+    {
+      "name": "DevTools · Network",
+      "shortcuts": [
+        {"action": "Искать по заголовкам, запросам и ответам", "keys": ["Ctrl", "F"], "context": "DevTools · Network"},
+        {"action": "Начать или остановить запись запросов", "keys": ["Ctrl", "E"], "context": "DevTools · Network"},
+        {"action": "Записать сетевые запросы при перезагрузке", "keys": ["Ctrl", "R"], "context": "DevTools · Network"},
+        {"action": "Скрыть подробности выбранного запроса", "keys": ["Esc"], "context": "DevTools · Network"}
+      ]
+    },
+    {
+      "name": "DevTools · Performance",
+      "shortcuts": [
+        {"action": "Начать или остановить запись профиля", "keys": ["Ctrl", "E"], "context": "DevTools · Performance"},
+        {"action": "Сохранить запись профиля", "keys": ["Ctrl", "S"], "context": "DevTools · Performance"},
+        {"action": "Загрузить запись профиля", "keys": ["Ctrl", "O"], "context": "DevTools · Performance"}
+      ]
+    },
+    {
+      "name": "DevTools · Memory",
+      "shortcuts": [
+        {"action": "Начать или остановить запись", "keys": ["Ctrl", "E"], "context": "DevTools · Memory"}
+      ]
+    },
+    {
+      "name": "DevTools · Console",
+      "shortcuts": [
+        {"action": "Принять предложение автодополнения", "keys": ["→", "или", "Tab"], "context": "DevTools · Console"},
+        {"action": "Отклонить предложение автодополнения", "keys": ["Esc"], "context": "DevTools · Console"},
+        {"action": "Перемещаться по списку автодополнения", "keys": ["↑", "или", "↓", "или", "Ctrl", "P", "или", "Ctrl", "N"], "context": "DevTools · Console"},
+        {"action": "Перейти к предыдущей введённой команде", "keys": ["↑"], "context": "DevTools · Console"},
+        {"action": "Перейти к следующей введённой команде", "keys": ["↓"], "context": "DevTools · Console"},
+        {"action": "Перевести фокус в консоль", "keys": ["Ctrl", "`"], "context": "DevTools · Console"},
+        {"action": "Очистить консоль", "keys": ["Ctrl", "L"], "context": "DevTools · Console"},
+        {"action": "Вставить новую строку без выполнения", "keys": ["Shift", "Enter"], "context": "DevTools · Console"},
+        {"action": "Выполнить команду", "keys": ["Enter"], "context": "DevTools · Console"},
+        {"action": "Развернуть все свойства выведенного объекта", "keys": ["Alt", "Щелчок"], "context": "DevTools · Console. Щёлкните по стрелке раскрытия объекта."}
+      ]
+    },
+    {
+      "name": "DevTools · Search",
+      "shortcuts": [
+        {"action": "Развернуть или свернуть все результаты", "keys": ["Ctrl", "Shift", "{", "или", "Ctrl", "Shift", "}"], "context": "DevTools · Search"}
+      ]
+    },
+    {
+      "name": "DevTools · Recorder",
+      "shortcuts": [
+        {"action": "Начать или остановить запись сценария", "keys": ["Ctrl", "E"], "context": "DevTools · Recorder"},
+        {"action": "Воспроизвести сценарий", "keys": ["Ctrl", "Enter"], "context": "DevTools · Recorder"},
+        {"action": "Копировать запись или выделенный шаг", "keys": ["Ctrl", "C"], "context": "DevTools · Recorder"},
+        {"action": "Переключить представление кода", "keys": ["Ctrl", "B"], "context": "DevTools · Recorder"}
+      ]
+    },
+    {
+      "name": "DevTools · Layers",
+      "shortcuts": [
+        {"action": "Сдвинуть схему вверх", "keys": ["W"], "context": "DevTools · Layers"},
+        {"action": "Сдвинуть схему влево", "keys": ["A"], "context": "DevTools · Layers"},
+        {"action": "Сдвинуть схему вниз", "keys": ["S"], "context": "DevTools · Layers"},
+        {"action": "Сдвинуть схему вправо", "keys": ["D"], "context": "DevTools · Layers"},
+        {"action": "Переключить режим перемещения", "keys": ["X"], "context": "DevTools · Layers"},
+        {"action": "Переключить режим вращения", "keys": ["V"], "context": "DevTools · Layers"},
+        {"action": "Сбросить положение и поворот схемы", "keys": ["0"], "context": "DevTools · Layers"},
+        {"action": "Приблизить схему", "keys": ["Shift", "+", "или", "Колесо вверх"], "context": "DevTools · Layers"},
+        {"action": "Отдалить схему", "keys": ["Shift", "-", "или", "Колесо вниз"], "context": "DevTools · Layers"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "name": "Windows Terminal",
+  "executables": ["WindowsTerminal.exe"],
+  "popular": [
+    "Terminal.OpenNewTab",
+    "Terminal.ToggleCommandPalette",
+    "Terminal.ClosePane",
+    "Terminal.FindText",
+    "Terminal.CopyToClipboard",
+    "Terminal.PasteFromClipboard",
+    "Terminal.OpenSettingsUI",
+    "Terminal.DuplicatePaneAuto",
+    "Terminal.NextTab"
+  ],
+  "groups": [
+    {
+      "name": "Вкладки и окна",
+      "shortcuts": [
+        {"action": "Открыть новую вкладку", "keys": ["Ctrl", "Shift", "T"], "command": "Terminal.OpenNewTab"},
+        {"action": "Открыть меню профилей", "keys": ["Ctrl", "Shift", "Space"], "command": "Terminal.OpenNewTabDropdown"},
+        {"action": "Открыть новое окно терминала", "keys": ["Ctrl", "Shift", "N"], "command": "Terminal.OpenNewWindow"},
+        {"action": "Дублировать вкладку", "keys": ["Ctrl", "Shift", "D"], "command": "Terminal.DuplicateTab"},
+        {"action": "Перейти к следующей вкладке", "keys": ["Ctrl", "Tab"], "command": "Terminal.NextTab"},
+        {"action": "Перейти к предыдущей вкладке", "keys": ["Ctrl", "Shift", "Tab"], "command": "Terminal.PrevTab"},
+        {"action": "Перейти к вкладке 1", "keys": ["Ctrl", "Alt", "1"], "command": "Terminal.SwitchToTab0"},
+        {"action": "Перейти к вкладке 2", "keys": ["Ctrl", "Alt", "2"], "command": "Terminal.SwitchToTab1"},
+        {"action": "Перейти к вкладке 3", "keys": ["Ctrl", "Alt", "3"], "command": "Terminal.SwitchToTab2"},
+        {"action": "Перейти к вкладке 4", "keys": ["Ctrl", "Alt", "4"], "command": "Terminal.SwitchToTab3"},
+        {"action": "Перейти к вкладке 5", "keys": ["Ctrl", "Alt", "5"], "command": "Terminal.SwitchToTab4"},
+        {"action": "Перейти к вкладке 6", "keys": ["Ctrl", "Alt", "6"], "command": "Terminal.SwitchToTab5"},
+        {"action": "Перейти к вкладке 7", "keys": ["Ctrl", "Alt", "7"], "command": "Terminal.SwitchToTab6"},
+        {"action": "Перейти к вкладке 8", "keys": ["Ctrl", "Alt", "8"], "command": "Terminal.SwitchToTab7"},
+        {"action": "Перейти к последней вкладке", "keys": ["Ctrl", "Alt", "9"], "command": "Terminal.SwitchToLastTab"},
+        {"action": "Закрыть окно терминала", "keys": ["Alt", "F4"], "command": "Terminal.CloseWindow"},
+        {"action": "Переключить полноэкранный режим", "keys": ["Alt", "Enter", "или", "F11"], "command": "Terminal.ToggleFullscreen"},
+        {"action": "Переключить выпадающее окно Quake", "keys": ["Win", "`"], "command": "Terminal.QuakeMode", "context": "Физическая клавиша слева от 1 на американской раскладке. Терминал использует её скан-код."},
+        {"action": "Открыть системное меню окна", "keys": ["Alt", "Space"], "command": "Terminal.OpenSystemMenu"}
+      ]
+    },
+    {
+      "name": "Профили терминала",
+      "shortcuts": [
+        {"action": "Открыть вкладку с профилем 1", "keys": ["Ctrl", "Shift", "1"], "command": "Terminal.OpenNewTabProfile0"},
+        {"action": "Открыть вкладку с профилем 2", "keys": ["Ctrl", "Shift", "2"], "command": "Terminal.OpenNewTabProfile1"},
+        {"action": "Открыть вкладку с профилем 3", "keys": ["Ctrl", "Shift", "3"], "command": "Terminal.OpenNewTabProfile2"},
+        {"action": "Открыть вкладку с профилем 4", "keys": ["Ctrl", "Shift", "4"], "command": "Terminal.OpenNewTabProfile3"},
+        {"action": "Открыть вкладку с профилем 5", "keys": ["Ctrl", "Shift", "5"], "command": "Terminal.OpenNewTabProfile4"},
+        {"action": "Открыть вкладку с профилем 6", "keys": ["Ctrl", "Shift", "6"], "command": "Terminal.OpenNewTabProfile5"},
+        {"action": "Открыть вкладку с профилем 7", "keys": ["Ctrl", "Shift", "7"], "command": "Terminal.OpenNewTabProfile6"},
+        {"action": "Открыть вкладку с профилем 8", "keys": ["Ctrl", "Shift", "8"], "command": "Terminal.OpenNewTabProfile7"},
+        {"action": "Открыть вкладку с профилем 9", "keys": ["Ctrl", "Shift", "9"], "command": "Terminal.OpenNewTabProfile8"}
+      ]
+    },
+    {
+      "name": "Панели",
+      "shortcuts": [
+        {"action": "Закрыть текущую панель", "keys": ["Ctrl", "Shift", "W"], "command": "Terminal.ClosePane"},
+        {"action": "Создать копию панели с авторазделением", "keys": ["Alt", "Shift", "D"], "command": "Terminal.DuplicatePaneAuto"},
+        {"action": "Создать копию панели снизу", "keys": ["Alt", "Shift", "-"], "command": "Terminal.DuplicatePaneDown"},
+        {"action": "Создать копию панели справа", "keys": ["Alt", "Shift", "+"], "command": "Terminal.DuplicatePaneRight"},
+        {"action": "Сдвинуть границу панели вверх", "keys": ["Alt", "Shift", "↑"], "command": "Terminal.ResizePaneUp"},
+        {"action": "Сдвинуть границу панели вниз", "keys": ["Alt", "Shift", "↓"], "command": "Terminal.ResizePaneDown"},
+        {"action": "Сдвинуть границу панели влево", "keys": ["Alt", "Shift", "←"], "command": "Terminal.ResizePaneLeft"},
+        {"action": "Сдвинуть границу панели вправо", "keys": ["Alt", "Shift", "→"], "command": "Terminal.ResizePaneRight"},
+        {"action": "Перевести фокус на панель сверху", "keys": ["Alt", "↑"], "command": "Terminal.MoveFocusUp"},
+        {"action": "Перевести фокус на панель снизу", "keys": ["Alt", "↓"], "command": "Terminal.MoveFocusDown"},
+        {"action": "Перевести фокус на панель слева", "keys": ["Alt", "←"], "command": "Terminal.MoveFocusLeft"},
+        {"action": "Перевести фокус на панель справа", "keys": ["Alt", "→"], "command": "Terminal.MoveFocusRight"},
+        {"action": "Вернуть фокус предыдущей панели", "keys": ["Ctrl", "Alt", "←"], "command": "Terminal.MoveFocusPrevious"}
+      ]
+    },
+    {
+      "name": "Текст и прокрутка",
+      "shortcuts": [
+        {"action": "Копировать выделенное", "keys": ["Ctrl", "Shift", "C", "или", "Ctrl", "Insert", "или", "Ctrl", "C", "или", "Enter"], "command": "Terminal.CopyToClipboard", "context": "Без выделения Ctrl+C может отправить сигнал прерывания, а Enter — передать ввод в оболочку."},
+        {"action": "Вставить из буфера обмена", "keys": ["Ctrl", "Shift", "V", "или", "Shift", "Insert", "или", "Ctrl", "V"], "command": "Terminal.PasteFromClipboard"},
+        {"action": "Выделить весь текст в буфере терминала", "keys": ["Ctrl", "Shift", "A"], "command": "Terminal.SelectAll"},
+        {"action": "Переключить режим выделения клавишами", "keys": ["Ctrl", "Shift", "M"], "command": "Terminal.ToggleMarkMode"},
+        {"action": "Найти текст в терминале", "keys": ["Ctrl", "Shift", "F"], "command": "Terminal.FindText"},
+        {"action": "Открыть контекстное меню терминала", "keys": ["Menu"], "command": "Terminal.ShowContextMenu"},
+        {"action": "Показать подсказки", "keys": ["Ctrl", "Shift", "."], "command": "Terminal.Suggestions"},
+        {"action": "Прокрутить буфер на строку вверх", "keys": ["Ctrl", "Shift", "↑"], "command": "Terminal.ScrollUp"},
+        {"action": "Прокрутить буфер на строку вниз", "keys": ["Ctrl", "Shift", "↓"], "command": "Terminal.ScrollDown"},
+        {"action": "Прокрутить буфер на экран вверх", "keys": ["Ctrl", "Shift", "Page Up"], "command": "Terminal.ScrollUpPage"},
+        {"action": "Прокрутить буфер на экран вниз", "keys": ["Ctrl", "Shift", "Page Down"], "command": "Terminal.ScrollDownPage"},
+        {"action": "Перейти к началу буфера", "keys": ["Ctrl", "Shift", "Home"], "command": "Terminal.ScrollToTop"},
+        {"action": "Перейти к концу буфера", "keys": ["Ctrl", "Shift", "End"], "command": "Terminal.ScrollToBottom"},
+        {"action": "Очистить буфер терминала", "keys": ["Ctrl", "Shift", "K"], "command": "Terminal.ClearBuffer"}
+      ]
+    },
+    {
+      "name": "Настройки и вид",
+      "shortcuts": [
+        {"action": "Открыть палитру команд", "keys": ["Ctrl", "Shift", "P"], "command": "Terminal.ToggleCommandPalette"},
+        {"action": "Открыть интерфейс настроек", "keys": ["Ctrl", ","], "command": "Terminal.OpenSettingsUI"},
+        {"action": "Открыть пользовательский файл настроек", "keys": ["Ctrl", "Shift", ","], "command": "Terminal.OpenSettingsFile"},
+        {"action": "Открыть файл настроек по умолчанию", "keys": ["Ctrl", "Alt", ","], "command": "Terminal.OpenDefaultSettingsFile"},
+        {"action": "Увеличить размер текста", "keys": ["Ctrl", "+", "или", "Ctrl", "Num +"], "command": "Terminal.IncreaseFontSize"},
+        {"action": "Уменьшить размер текста", "keys": ["Ctrl", "-", "или", "Ctrl", "Num -"], "command": "Terminal.DecreaseFontSize"},
+        {"action": "Восстановить размер текста", "keys": ["Ctrl", "0", "или", "Ctrl", "Num 0"], "command": "Terminal.ResetFontSize"}
+      ]
+    }
+  ]
+}

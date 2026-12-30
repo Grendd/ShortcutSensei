@@ -1,0 +1,628 @@
+<Window x:Class="ShortcutSensei.ShortcutPanel"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:catalog="clr-namespace:ShortcutSensei.Catalog"
+        Title="Shortcut Sensei" Width="620" Height="640"
+        WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False"
+        Topmost="True" ShowActivated="False"
+        Background="#141922" Foreground="#F1F4F8"
+        FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style x:Key="ResizeGrip" TargetType="Border">
+            <Setter Property="Background" Value="Transparent" />
+            <EventSetter Event="PreviewMouseLeftButtonDown" Handler="StartResize" />
+            <EventSetter Event="PreviewMouseLeftButtonUp" Handler="EndDrag" />
+        </Style>
+        <ControlTemplate x:Key="ScrollPageTemplate" TargetType="RepeatButton">
+            <Border Background="Transparent" />
+        </ControlTemplate>
+
+        <Style x:Key="ResultScrollbar" TargetType="ScrollBar">
+            <Setter Property="Width" Value="11" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Track x:Name="PART_Track" IsDirectionReversed="True" Margin="2,0,3,0">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="ScrollBar.PageUpCommand" Focusable="False"
+                                              Template="{StaticResource ScrollPageTemplate}" />
+                            </Track.DecreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb MinHeight="18">
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border x:Name="ThumbSurface" Background="#506078" CornerRadius="3" />
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="ThumbSurface" Property="Background" Value="#7E93AF" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="ScrollBar.PageDownCommand" Focusable="False"
+                                              Template="{StaticResource ScrollPageTemplate}" />
+                            </Track.IncreaseRepeatButton>
+                        </Track>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate x:Key="KeyTemplate">
+            <Border x:Name="Keycap" MinWidth="24" Padding="6,3" Margin="0,2,4,2"
+                    Background="#222B38" BorderBrush="#39465A" BorderThickness="1" CornerRadius="4">
+                <TextBlock Text="{Binding}" Foreground="#ECF3FD" FontSize="11"
+                           FontWeight="SemiBold" HorizontalAlignment="Center" />
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding}" Value="затем">
+                    <Setter TargetName="Keycap" Property="Background" Value="Transparent" />
+                    <Setter TargetName="Keycap" Property="BorderBrush" Value="Transparent" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding}" Value="или">
+                    <Setter TargetName="Keycap" Property="Background" Value="Transparent" />
+                    <Setter TargetName="Keycap" Property="BorderBrush" Value="Transparent" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <Style x:Key="ShortcutActionButton" TargetType="Button">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Width" Value="25" />
+            <Setter Property="Height" Value="25" />
+            <Setter Property="Margin" Value="5,0,0,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="#BBC6D7" />
+            <Setter Property="Background" Value="#222B38" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Surface" Property="Background" Value="#39465A" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate DataType="{x:Type catalog:ShortcutRow}">
+            <StackPanel Margin="18,0,14,0">
+                <TextBlock x:Name="Heading" Text="{Binding Heading}" Foreground="#A5EAD8" FontSize="12"
+                           FontWeight="SemiBold" Margin="0,14,0,4" />
+                <Border x:Name="ShortcutBody" Padding="0,5" BorderBrush="#293241" BorderThickness="0,0,0,1">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.25*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Shortcut.Action}" TextWrapping="Wrap" Margin="0,0,10,0"
+                                   ToolTip="{Binding Shortcut.Context}" VerticalAlignment="Center" />
+                        <ItemsControl Grid.Column="1" ItemsSource="{Binding Shortcut.Keys}"
+                                      ItemTemplate="{StaticResource KeyTemplate}" VerticalAlignment="Center">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                        <TextBlock Grid.Column="2" Text="{Binding CountLabel}" Foreground="#A5EAD8"
+                                   FontSize="11" MinWidth="25" Margin="6,0,0,0" TextAlignment="Right"
+                                   VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="ToolTip" Value="Мои распознанные нажатия" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsMarkedForStudy}" Value="True">
+                                            <Setter Property="ToolTip" Value="Распознанные нажатия / порог выучивания" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <Button Grid.Column="3" Click="ChangeStudyMark">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource ShortcutActionButton}">
+                                    <Setter Property="Content" Value="☆" />
+                                    <Setter Property="FontSize" Value="15" />
+                                    <Setter Property="ToolTip" Value="Добавить на изучение" />
+                                    <Setter Property="AutomationProperties.Name" Value="Добавить на изучение" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsMarkedForStudy}" Value="True">
+                                            <Setter Property="Content" Value="★" />
+                                            <Setter Property="Foreground" Value="#A5EAD8" />
+                                            <Setter Property="ToolTip" Value="Снять отметку «На изучение»" />
+                                            <Setter Property="AutomationProperties.Name" Value="Снять отметку «На изучение»" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding CanMarkForStudy}" Value="False">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button Grid.Column="4" Click="ChangeShortcutVisibility">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource ShortcutActionButton}">
+                                    <Setter Property="Content" Value="−" />
+                                    <Setter Property="ToolTip" Value="Скрыть сочетание" />
+                                    <Setter Property="AutomationProperties.Name" Value="Скрыть сочетание" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsHidden}" Value="True">
+                                            <Setter Property="Content" Value="↶" />
+                                            <Setter Property="Foreground" Value="#A5EAD8" />
+                                            <Setter Property="ToolTip" Value="Вернуть сочетание" />
+                                            <Setter Property="AutomationProperties.Name" Value="Вернуть сочетание" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </Grid>
+                </Border>
+            </StackPanel>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Heading}" Value="{x:Null}">
+                    <Setter TargetName="Heading" Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Border BorderBrush="#39465A" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Border Background="#1B2430" Padding="18,13" BorderBrush="#303B4C" BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border Background="Transparent" Cursor="SizeAll" ToolTip="Перетащите панель"
+                            PreviewMouseLeftButtonDown="StartDrag" PreviewMouseLeftButtonUp="EndDrag">
+                        <DockPanel>
+                            <Image x:Name="HeaderLogo" DockPanel.Dock="Left" Width="42" Height="42"
+                                   Margin="0,0,9,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                                <Image.Source>
+                                    <BitmapImage UriSource="pack://application:,,,/Assets/ShortcutSensei.png"
+                                                 DecodePixelWidth="168" />
+                                </Image.Source>
+                            </Image>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="ShortcutSensei" Foreground="#BBC6D7" FontSize="11"
+                                           FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                <TextBlock x:Name="AppName" FontSize="22" FontWeight="SemiBold"
+                                           TextTrimming="CharacterEllipsis" Margin="0,2,12,0" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <ToggleButton x:Name="SidebarToggle" Grid.Column="1" Focusable="False"
+                                  VerticalAlignment="Center" Width="30" Height="29" Margin="0,0,8,0"
+                                  Visibility="Collapsed">
+                        <ToggleButton.Template>
+                            <ControlTemplate TargetType="ToggleButton">
+                                <Border x:Name="SidebarSurface" CornerRadius="5"
+                                        Background="#222B38" BorderBrush="#39465A" BorderThickness="1">
+                                    <Path x:Name="SidebarIcon" Width="15" Height="13" Stretch="Uniform"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          Stroke="#BBC6D7" StrokeThickness="1.25"
+                                          Data="M0,0 H14 V12 H0 Z M5,0 V12" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="SidebarSurface" Property="Background" Value="#303B4C" />
+                                    </Trigger>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter TargetName="SidebarSurface" Property="BorderBrush" Value="#67B9AE" />
+                                        <Setter TargetName="SidebarIcon" Property="Stroke" Value="#A5EAD8" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </ToggleButton.Template>
+                        <ToggleButton.Style>
+                            <Style TargetType="ToggleButton">
+                                <Setter Property="ToolTip" Value="Показать оглавление" />
+                                <Setter Property="AutomationProperties.Name" Value="Показать оглавление" />
+                                <Style.Triggers>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter Property="ToolTip" Value="Скрыть оглавление" />
+                                        <Setter Property="AutomationProperties.Name" Value="Скрыть оглавление" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ToggleButton.Style>
+                    </ToggleButton>
+                    <ToggleButton x:Name="WindowsMode" Grid.Column="2"
+                                  Checked="ChangeProfile" Unchecked="ChangeProfile"
+                                  Focusable="False" VerticalAlignment="Center" Width="30" Height="29" Margin="0,0,8,0"
+                                  AutomationProperties.Name="Системные сочетания Windows">
+                        <ToggleButton.Template>
+                            <ControlTemplate TargetType="ToggleButton">
+                                <Border x:Name="ProfileSurface" CornerRadius="5"
+                                        Background="#222B38" BorderBrush="#39465A" BorderThickness="1">
+                                    <Path x:Name="WindowsIcon" Width="15" Height="15" Stretch="Uniform"
+                                          VerticalAlignment="Center" HorizontalAlignment="Center"
+                                          Fill="#BBC6D7" IsHitTestVisible="False"
+                                          Data="M0,0 H7 V7 H0 Z M8,0 H15 V7 H8 Z M0,8 H7 V15 H0 Z M8,8 H15 V15 H8 Z" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="ProfileSurface" Property="Background" Value="#303B4C" />
+                                    </Trigger>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter TargetName="ProfileSurface" Property="BorderBrush" Value="#67B9AE" />
+                                        <Setter TargetName="WindowsIcon" Property="Fill" Value="#A5EAD8" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </ToggleButton.Template>
+                        <ToggleButton.Style>
+                            <Style TargetType="ToggleButton">
+                                <Setter Property="ToolTip" Value="Показать системные сочетания Windows" />
+                                <Style.Triggers>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter Property="ToolTip" Value="Вернуться к активному приложению" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ToggleButton.Style>
+                    </ToggleButton>
+                    <ToggleButton x:Name="SettingsToggle" Grid.Column="3" Click="ToggleSettings" Focusable="False"
+                                  ToolTip="Настройки" AutomationProperties.Name="Настройки"
+                                  VerticalAlignment="Center" Width="30" Height="29" Margin="0,0,8,0">
+                        <ToggleButton.Template>
+                            <ControlTemplate TargetType="ToggleButton">
+                                <Border x:Name="SettingsSurface" CornerRadius="5"
+                                        Background="#222B38" BorderBrush="#39465A" BorderThickness="1">
+                                    <Path x:Name="SettingsIcon" Width="16" Height="16" Stretch="Uniform"
+                                          VerticalAlignment="Center" HorizontalAlignment="Center"
+                                          Stroke="#BBC6D7" StrokeThickness="1.25" StrokeLineJoin="Round"
+                                          Data="M9,1 H15 L15.6,4.3 17.4,5.4 20.6,4.2 23.6,9.4 21,11.4 V12.6 L23.6,14.6 20.6,19.8 17.4,18.6 15.6,19.7 15,23 H9 L8.4,19.7 6.6,18.6 3.4,19.8 0.4,14.6 3,12.6 V11.4 L0.4,9.4 3.4,4.2 6.6,5.4 8.4,4.3 Z M15.5,12 A3.5,3.5 0 1 1 8.5,12 A3.5,3.5 0 1 1 15.5,12 Z" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="SettingsSurface" Property="Background" Value="#303B4C" />
+                                    </Trigger>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter TargetName="SettingsSurface" Property="BorderBrush" Value="#67B9AE" />
+                                        <Setter TargetName="SettingsIcon" Property="Stroke" Value="#A5EAD8" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </ToggleButton.Template>
+                    </ToggleButton>
+                    <Button Grid.Column="4" Click="HidePanel" Focusable="False"
+                            ToolTip="Скрыть панель" AutomationProperties.Name="Скрыть панель"
+                            VerticalAlignment="Center" Width="30" Height="29">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="ButtonSurface" CornerRadius="5"
+                                        Background="#222B38" BorderBrush="#39465A" BorderThickness="1">
+                                    <Path Width="12" Height="12" Stretch="Uniform"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          Stroke="#BBC6D7" StrokeThickness="1.5" Data="M0,0 L10,10 M10,0 L0,10" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="ButtonSurface" Property="Background" Value="#303B4C" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <Border x:Name="SearchBar" Grid.Row="1" Margin="18,12,18,0"
+                    Background="#1B2430" BorderThickness="1" CornerRadius="5">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="BorderBrush" Value="#39465A" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsKeyboardFocused, ElementName=SearchBox}" Value="True">
+                                <Setter Property="BorderBrush" Value="#67B9AE" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Поиск по командам и клавишам" Foreground="#A9B6CA"
+                               IsHitTestVisible="False" VerticalAlignment="Center" Margin="9,0,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBox x:Name="SearchBox" Background="Transparent" Foreground="#F1F4F8" CaretBrush="#F1F4F8"
+                             SelectionBrush="#4C676B" BorderThickness="0" MinHeight="34" Padding="8,4"
+                             VerticalContentAlignment="Center" AutomationProperties.Name="Поиск по командам и клавишам"
+                             PreviewMouseLeftButtonDown="ActivateSearch" TextChanged="OnSearchChanged"
+                             IsKeyboardFocusedChanged="OnSearchFocusChanged" />
+                    <Button Grid.Column="1" Content="×" Click="ClearSearch" Focusable="False" MinWidth="32"
+                            Background="Transparent" Foreground="#BBC6D7" BorderThickness="0"
+                            AutomationProperties.Name="Очистить поиск" ToolTip="Очистить поиск">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <Grid x:Name="ListArea" Grid.Row="2" Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border x:Name="SectionSidebar" Width="134" Margin="0,12,0,0" Padding="9,0,8,0"
+                        BorderBrush="#293241" BorderThickness="0,0,1,0" Visibility="Collapsed"
+                        SizeChanged="OnSidebarSizeChanged">
+                    <Border.Resources>
+                        <Style TargetType="ScrollBar" BasedOn="{StaticResource ResultScrollbar}" />
+                        <Style x:Key="SidebarItem" TargetType="ListBoxItem">
+                            <Setter Property="Focusable" Value="False" />
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <ContentPresenter />
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Border.Resources>
+                    <DockPanel>
+                        <Border x:Name="StudyBlock" DockPanel.Dock="Bottom" Visibility="Collapsed"
+                                BorderBrush="#293241" BorderThickness="0,1,0,0" Padding="0,6,0,0" ClipToBounds="True">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="На изучение" Foreground="#A5EAD8"
+                                           FontWeight="SemiBold" Margin="5,0,0,4" />
+                                <ListBox x:Name="StudyList" Background="Transparent" BorderThickness="0" Focusable="False"
+                                         ItemContainerStyle="{StaticResource SidebarItem}"
+                                         ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                         VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="5,2,0,4">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="22" />
+                                                    <RowDefinition Height="Auto" />
+                                                </Grid.RowDefinitions>
+                                                <TextBlock Text="{Binding Shortcut.Action}" FontSize="11" Foreground="#EDF2F9"
+                                                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                                                           ToolTip="{Binding Shortcut.Action}" />
+                                                <Button Grid.Column="1" Content="★" Click="ChangeStudyMark"
+                                                        Style="{StaticResource ShortcutActionButton}" Width="20" Height="20"
+                                                        FontSize="13" Foreground="#A5EAD8"
+                                                        ToolTip="Снять отметку «На изучение»"
+                                                        AutomationProperties.Name="Снять отметку «На изучение»" />
+                                                <TextBlock Grid.Row="1" Text="{Binding CompactKeys}" Margin="0,0,4,0"
+                                                           Foreground="#BBC6D7" FontSize="10" TextTrimming="CharacterEllipsis"
+                                                           ToolTip="{Binding CompactKeys}" />
+                                                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding CountLabel}"
+                                                           Foreground="#A5EAD8" FontSize="10" TextAlignment="Right"
+                                                           ToolTip="Распознанные нажатия / порог выучивания" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </DockPanel>
+                        </Border>
+                        <DockPanel x:Name="SectionOutline">
+                            <TextBlock DockPanel.Dock="Top" Text="Разделы" Foreground="#A5EAD8"
+                                       FontWeight="SemiBold" Margin="5,2,0,6" />
+                            <ListBox x:Name="SectionLinks" Background="Transparent"
+                                 BorderThickness="0" Focusable="False"
+                                 ItemContainerStyle="{StaticResource SidebarItem}"
+                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Focusable="False" Click="JumpToSection" Padding="5,5"
+                                                Foreground="#BBC6D7" HorizontalContentAlignment="Stretch">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="LinkSurface" Background="Transparent" CornerRadius="4"
+                                                            Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter />
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="LinkSurface" Property="Background" Value="#303B4C" />
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                            <TextBlock Text="{Binding}" TextWrapping="Wrap" FontSize="11">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                                <Setter Property="Foreground" Value="#A5EAD8" />
+                                                                <Setter Property="FontWeight" Value="SemiBold" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Button>
+                                    </DataTemplate>
+                            </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                    </DockPanel>
+                </Border>
+                <Border x:Name="PinnedSection" Grid.Column="1" Panel.ZIndex="1" VerticalAlignment="Top"
+                        IsHitTestVisible="False" Padding="18,6,14,6"
+                        Background="#1B2430" BorderBrush="#293241" BorderThickness="0,0,0,1"
+                        Visibility="Collapsed">
+                    <TextBlock x:Name="PinnedSectionTitle" Foreground="#A5EAD8" FontSize="12"
+                               FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                </Border>
+                <ListBox x:Name="Results" Grid.Column="1" Foreground="#F1F4F8"
+                              PreviewMouseWheel="CancelScrollOnWheel" PreviewMouseDown="CancelScrollOnClick"
+                              VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                              VirtualizingPanel.ScrollUnit="Pixel" Focusable="False">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Focusable" Value="False" />
+                            <Setter Property="Foreground" Value="#F1F4F8" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <ContentPresenter />
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.Template>
+                        <ControlTemplate TargetType="ListBox">
+                            <ScrollViewer x:Name="ResultScroller" VerticalScrollBarVisibility="Auto"
+                                          ScrollChanged="ResultsScrollChanged"
+                                          HorizontalScrollBarVisibility="Disabled" CanContentScroll="True"
+                                          Focusable="False">
+                                <ScrollViewer.Resources>
+                                    <Style TargetType="ScrollBar" BasedOn="{StaticResource ResultScrollbar}" />
+                                </ScrollViewer.Resources>
+                                <ItemsPresenter x:Name="ResultItems" />
+                            </ScrollViewer>
+                        </ControlTemplate>
+                    </ListBox.Template>
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <VirtualizingStackPanel />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                </ListBox>
+                <TextBlock x:Name="StatusText" Grid.Column="1" Margin="18,22" TextWrapping="Wrap"
+                           Foreground="#BBC6D7" Visibility="Collapsed" />
+            </Grid>
+
+            <ScrollViewer x:Name="SettingsView" Grid.Row="1" Grid.RowSpan="2" Visibility="Collapsed"
+                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="18,16,18,10">
+                    <TextBlock Text="Горячая клавиша панели" FontWeight="SemiBold" />
+                    <TextBox x:Name="HotkeyCapture" IsReadOnly="True" Background="#1B2430"
+                             Foreground="#F1F4F8" BorderBrush="#39465A" Padding="8,5" Margin="0,5,0,4"
+                             AutomationProperties.Name="Горячая клавиша панели"
+                             PreviewMouseLeftButtonDown="ActivateSettingsInput" PreviewKeyDown="CaptureHotkey" />
+                    <TextBlock Foreground="#BBC6D7" TextWrapping="Wrap"
+                               Text="Щёлкните в поле и нажмите сочетание с Ctrl, Alt, Shift или Win." />
+                    <TextBlock Text="Нажатий для выучивания" FontWeight="SemiBold" Margin="0,14,0,0" />
+                    <TextBox x:Name="LearningTargetInput" Background="#1B2430" Foreground="#F1F4F8"
+                             BorderBrush="#39465A" Padding="8,5" Margin="0,5,0,0" MaxLength="10"
+                             Width="100" HorizontalAlignment="Left"
+                             AutomationProperties.Name="Нажатий для выучивания"
+                             PreviewMouseLeftButtonDown="ActivateSettingsInput" />
+                    <WrapPanel Margin="0,12,0,0">
+                        <Button Content="Сохранить" Click="SaveSettings" Padding="10,4" Margin="0,0,8,4" />
+                        <Button Content="Сбросить всё" Click="ResetSettings" Padding="10,4" Margin="0,0,0,4" />
+                    </WrapPanel>
+                    <TextBlock x:Name="SettingsStatus" Foreground="#A5EAD8" TextWrapping="Wrap" Margin="0,4,0,0" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <Border Grid.Row="3" Padding="18,9" Background="#1B2430"
+                    BorderBrush="#303B4C" BorderThickness="0,1,0,0">
+                <DockPanel>
+                    <DockPanel.Resources>
+                        <Style TargetType="ToggleButton">
+                            <Setter Property="Focusable" Value="False" />
+                            <Setter Property="Padding" Value="7,3" />
+                            <Setter Property="Margin" Value="5,0,0,0" />
+                            <Setter Property="FontSize" Value="11" />
+                            <Setter Property="Foreground" Value="#EDF2F9" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="Surface" CornerRadius="4" Padding="{TemplateBinding Padding}"
+                                                Background="#222B38" BorderBrush="#39465A" BorderThickness="1">
+                                            <ContentPresenter VerticalAlignment="Center" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Surface" Property="Background" Value="#303B4C" />
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="Surface" Property="BorderBrush" Value="#67B9AE" />
+                                                <Setter Property="Foreground" Value="#A5EAD8" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </DockPanel.Resources>
+                    <TextBlock x:Name="ResultCount" DockPanel.Dock="Right" Foreground="#BBC6D7"
+                               FontSize="11" Margin="10,0,0,0" VerticalAlignment="Center" />
+                    <ToggleButton x:Name="HiddenView" DockPanel.Dock="Right" Click="ChangeListView"
+                                  Visibility="Collapsed" ToolTip="Скрытые сочетания. Повторное нажатие возвращает к списку." />
+                    <ToggleButton x:Name="LearnedView" DockPanel.Dock="Right" Click="ChangeListView"
+                                  Visibility="Collapsed" Content="Выученные"
+                                  ToolTip="Выученные сочетания. Повторное нажатие возвращает к списку." />
+                    <TextBlock x:Name="HotkeyText" Foreground="#BBC6D7" FontSize="11" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                </DockPanel>
+            </Border>
+            <Grid Grid.RowSpan="4" Panel.ZIndex="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="6" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="6" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="6" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="6" />
+                </Grid.RowDefinitions>
+                <Border Style="{StaticResource ResizeGrip}" Cursor="SizeNWSE" Tag="Top, Left" />
+                <Border Grid.Column="1" Style="{StaticResource ResizeGrip}" Cursor="SizeNS" Tag="Top" />
+                <Border Grid.Column="2" Style="{StaticResource ResizeGrip}" Cursor="SizeNESW" Tag="Top, Right" />
+                <Border Grid.Row="1" Style="{StaticResource ResizeGrip}" Cursor="SizeWE" Tag="Left" />
+                <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource ResizeGrip}" Cursor="SizeWE" Tag="Right" />
+                <Border Grid.Row="2" Style="{StaticResource ResizeGrip}" Cursor="SizeNESW" Tag="Bottom, Left" />
+                <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource ResizeGrip}" Cursor="SizeNS" Tag="Bottom" />
+                <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource ResizeGrip}" Cursor="SizeNWSE" Tag="Bottom, Right" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
