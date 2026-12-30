@@ -12,12 +12,14 @@ public sealed record ShortcutProfile(
     string Name, IReadOnlyList<string> Executables, IReadOnlyList<ShortcutGroup> Groups,
     IReadOnlyList<string>? Popular = null, bool IsWindows = false)
 {
-    internal string UsageId => IsWindows ? "windows" : Executables[0].ToLowerInvariant();
+    public string UsageId => IsWindows ? "windows" : Executables[0].ToLowerInvariant();
 }
 
-internal sealed class ShortcutCatalog
+public sealed class ShortcutCatalog
 {
     private readonly Dictionary<string, ShortcutProfile> _profiles = new(StringComparer.OrdinalIgnoreCase);
+    private readonly List<ShortcutProfile> _allProfiles = [];
+    public IReadOnlyList<ShortcutProfile> Profiles => _allProfiles;
     public ShortcutProfile? WindowsProfile { get; private set; }
 
     public static ShortcutCatalog Load()
@@ -35,6 +37,7 @@ internal sealed class ShortcutCatalog
             using var stream = assembly.GetManifestResourceStream(resource)!;
             var profile = JsonSerializer.Deserialize<ShortcutProfile>(stream, options)
                 ?? throw new JsonException($"Shortcut profile is empty: {resource}");
+            catalog._allProfiles.Add(profile);
 
             if (profile.IsWindows)
                 catalog.WindowsProfile = profile;
@@ -49,6 +52,6 @@ internal sealed class ShortcutCatalog
     public ShortcutProfile? Find(string? executable, bool isWindowsShell = false) =>
         isWindowsShell ? WindowsProfile : executable is not null ? _profiles.GetValueOrDefault(executable) : null;
 
-    internal static string CommandId(ShortcutGroup group, Shortcut shortcut) =>
+    public static string CommandId(ShortcutGroup group, Shortcut shortcut) =>
         shortcut.Command ?? $"{group.Name}/{shortcut.Action}";
 }

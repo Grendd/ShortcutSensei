@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace ShortcutSensei.Catalog;
 
-internal static class ShortcutKeys
+public static class ShortcutKeys
 {
     public const string Next = "затем";
 

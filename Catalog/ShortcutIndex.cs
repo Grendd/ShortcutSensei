@@ -43,7 +43,7 @@ internal sealed class ShortcutIndex
             List<HashSet<int>> steps = [[]];
             foreach (string key in shortcut.Keys)
             {
-                if (key is ShortcutKeys.Next or "или")
+                if (key is ShortcutKeys.Next or ShortcutBinding.Alternative)
                     steps.Add([]);
                 else
                     steps[^1].UnionWith(ShortcutKeys.GetVirtualKeys(key));

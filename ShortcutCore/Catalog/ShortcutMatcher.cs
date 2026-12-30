@@ -5,12 +5,12 @@ using System.Linq;
 namespace ShortcutSensei.Catalog;
 
 [Flags]
-internal enum ShortcutModifiers
+public enum ShortcutModifiers
 {
     None = 0, Shift = 1, Control = 2, Alt = 4, Windows = 8
 }
 
-internal readonly record struct ShortcutStroke(ShortcutModifiers Modifiers, int Key)
+public readonly record struct ShortcutStroke(ShortcutModifiers Modifiers, int Key)
 {
     public static ShortcutModifiers ModifierFor(int key) => key switch
     {
@@ -25,7 +25,7 @@ internal readonly record struct ShortcutStroke(ShortcutModifiers Modifiers, int 
         || Key is >= 0x70 and <= 0x87 or 0xA6 or 0xA7;
 }
 
-internal sealed class ShortcutMatcher
+public sealed class ShortcutMatcher
 {
     private sealed class Node
     {
@@ -61,25 +61,11 @@ internal sealed class ShortcutMatcher
             int priority = group.Name.StartsWith("DevTools ·", StringComparison.Ordinal) ||
                 (shortcut.Command is not null && shortcut.Context is not null and not "true") ? 0 : 1;
 
-            var sequence = new List<ShortcutStroke[]>();
-            var step = new List<string>();
-            foreach (string key in shortcut.Keys)
+            foreach (var sequence in ShortcutBinding.Parse(shortcut.Keys))
             {
-                if (key is ShortcutKeys.Next or "или")
-                {
-                    sequence.Add(ParseStep(step));
-                    step.Clear();
-                    if (key == "или")
-                    {
-                        AddSequence(sequence, id, priority);
-                        sequence.Clear();
-                    }
-                }
-                else
-                    step.Add(key);
+                if (sequence[0][0].CanStartSequence)
+                    AddStep(_root, sequence, 0, id, priority);
             }
-            sequence.Add(ParseStep(step));
-            AddSequence(sequence, id, priority);
         }
     }
 
@@ -99,15 +85,7 @@ internal sealed class ShortcutMatcher
 
     public void Reset() => _pending = null;
 
-    private void AddSequence(List<ShortcutStroke[]> sequence, string id, int priority)
-    {
-        if (sequence.Any(step => step.Length == 0) || !sequence[0][0].CanStartSequence)
-            return;
-
-        AddStep(_root, sequence, 0, id, priority);
-    }
-
-    private static void AddStep(Node parent, List<ShortcutStroke[]> sequence, int index, string id, int priority)
+    private static void AddStep(Node parent, IReadOnlyList<ShortcutStroke[]> sequence, int index, string id, int priority)
     {
         if (index == sequence.Count)
         {
@@ -123,25 +101,4 @@ internal sealed class ShortcutMatcher
         }
     }
 
-    private static ShortcutStroke[] ParseStep(List<string> labels)
-    {
-        var modifiers = ShortcutModifiers.None;
-        int[]? triggers = null;
-        foreach (string label in labels)
-        {
-            var keys = ShortcutKeys.GetVirtualKeys(label).ToArray();
-            if (keys.Length == 0)
-                return [];
-
-            var modifier = ShortcutStroke.ModifierFor(keys[0]);
-            if (modifier != ShortcutModifiers.None)
-                modifiers |= modifier;
-            else if (triggers is null)
-                triggers = keys;
-            else
-                return [];
-        }
-
-        return triggers?.Select(key => new ShortcutStroke(modifiers, key)).ToArray() ?? [];
-    }
 }

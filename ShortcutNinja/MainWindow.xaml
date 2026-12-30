@@ -1,0 +1,139 @@
+<Window x:Class="ShortcutNinja.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ShortcutNinja"
+        Title="ShortcutNinja" Width="1080" Height="740" MinWidth="780" MinHeight="620"
+        WindowStartupLocation="CenterScreen" Background="#14151A" Foreground="#F5F2ED"
+        FontFamily="Segoe UI" FontSize="15" UseLayoutRounding="True">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Muted" Color="#AFABB6" />
+        <SolidColorBrush x:Key="Accent" Color="#FFC788" />
+        <SolidColorBrush x:Key="Hint" Color="#9CE3D5" />
+        <SolidColorBrush x:Key="Error" Color="#FF9EAA" />
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#2C2931" />
+            <Setter Property="Foreground" Value="#F5F2ED" />
+            <Setter Property="Padding" Value="16,9" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" CornerRadius="7" Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.84" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Surface" Property="BorderBrush" Value="#F5F2ED" />
+                                <Setter TargetName="Surface" Property="BorderThickness" Value="1" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Surface" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{StaticResource Accent}" />
+            <Setter Property="Foreground" Value="#211911" />
+        </Style>
+        <Style TargetType="RadioButton">
+            <Setter Property="Margin" Value="0,0,0,12" />
+            <Setter Property="Foreground" Value="#F5F2ED" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="28,22,28,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,18">
+            <Border DockPanel.Dock="Left" Background="{StaticResource Accent}" CornerRadius="8"
+                    Width="34" Height="34" Margin="0,0,10,0">
+                <TextBlock Text="N" Foreground="#211911" FontWeight="Bold" FontSize="18"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <TextBlock Text="ShortcutNinja" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </DockPanel>
+
+        <Grid Grid.Row="1">
+            <Border x:Name="Setup" MaxWidth="520" Width="480" Padding="30" CornerRadius="14"
+                    Background="#201F26" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="Тренировка на скорость" FontSize="29" FontWeight="SemiBold" Margin="0,0,0,9" />
+                    <TextBlock Text="Увидишь название команды. Введи её сочетание по памяти."
+                               Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,24" />
+                    <RadioButton x:Name="AppMode" Content="Все сочетания приложения" GroupName="Mode"
+                                 IsChecked="True" Checked="UpdateDeck" />
+                    <RadioButton x:Name="AppPopularMode" Content="Популярные в приложении" GroupName="Mode"
+                                 Checked="UpdateDeck" />
+                    <RadioButton x:Name="AllPopularMode" Content="Популярные во всех приложениях" GroupName="Mode"
+                                 Checked="UpdateDeck" />
+                    <ComboBox x:Name="ProfilePicker" Margin="0,4,0,20" Padding="8,5" DisplayMemberPath="Name"
+                              AutomationProperties.Name="Приложение" SelectionChanged="UpdateDeck" />
+                    <DockPanel>
+                        <Button x:Name="StartButton" DockPanel.Dock="Right" Content="Начать раунд"
+                                Style="{StaticResource Primary}" Click="StartRound" />
+                        <TextBlock x:Name="RoundSizeLabel" Foreground="{StaticResource Muted}" VerticalAlignment="Center" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <Grid x:Name="Play" Visibility="Collapsed" Focusable="True">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <DockPanel Margin="0,0,0,12">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button x:Name="HintButton" Content="Подсказка" Click="ShowHint" Margin="0,0,8,0" />
+                        <Button Content="Пропустить" Click="SkipQuestion" Margin="0,0,8,0" />
+                        <Button Content="Завершить" Click="FinishRound" />
+                    </StackPanel>
+                    <TextBlock DockPanel.Dock="Left" x:Name="ClockLabel" FontFamily="Consolas"
+                               FontSize="24" Foreground="{StaticResource Accent}" Margin="0,0,20,0" VerticalAlignment="Center" />
+                    <TextBlock x:Name="QuestionCount" VerticalAlignment="Center" Foreground="{StaticResource Muted}" />
+                </DockPanel>
+                <Border Grid.Row="1" Padding="22,10" CornerRadius="14" Background="#201F26" Margin="0,0,0,16">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="Prompt" FontSize="34" FontWeight="SemiBold"
+                                   TextAlignment="Center" TextWrapping="Wrap" />
+                        <TextBlock x:Name="Feedback" Height="25" Foreground="{StaticResource Accent}"
+                                   TextAlignment="Center" Margin="0,10,0,0" />
+                        <TextBlock x:Name="HintText" Height="24" Foreground="{StaticResource Hint}"
+                                   TextAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+                <Viewbox Grid.Row="2" Stretch="Uniform" StretchDirection="DownOnly" MaxHeight="278">
+                    <local:KeyboardView x:Name="KeyboardDisplay" />
+                </Viewbox>
+                <TextBlock Grid.Row="3" Margin="0,10,0,0" Foreground="{StaticResource Muted}" TextAlignment="Center"
+                           TextWrapping="Wrap"
+                           Text="Нажимай клавиши или щёлкай по схеме. Для Win и системных сочетаний используй схему." />
+            </Grid>
+
+            <Border x:Name="Summary" Visibility="Collapsed" Width="480" Padding="30" CornerRadius="14"
+                    Background="#201F26" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="Итоги раунда" FontSize="29" FontWeight="SemiBold" />
+                    <TextBlock x:Name="ResultTime" FontFamily="Consolas" FontSize="42" Foreground="{StaticResource Accent}"
+                               Margin="0,12,0,6" />
+                    <TextBlock x:Name="ResultStats" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,22" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Ещё раунд" Style="{StaticResource Primary}" Click="StartRound" Margin="0,0,8,0" />
+                        <Button Content="Выбрать режим" Click="ShowSetup" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

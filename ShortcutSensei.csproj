@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
+    <DefaultItemExcludes>$(DefaultItemExcludes);ShortcutCore/**;ShortcutNinja/**</DefaultItemExcludes>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets/ShortcutSensei.ico</ApplicationIcon>
     <!-- The WPF host sets per-monitor DPI through the manifest before either framework creates an HWND. -->
@@ -15,6 +16,6 @@
   <ItemGroup>
     <Resource Include="Assets/ShortcutSensei.png" />
     <Resource Include="Assets/ShortcutSensei.ico" />
-    <EmbeddedResource Include="Profiles/*.json" />
+    <ProjectReference Include="ShortcutCore/ShortcutCore.csproj" />
   </ItemGroup>
 </Project>
